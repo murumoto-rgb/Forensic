@@ -87,22 +87,4 @@ else
   echo "     it inside Xcode Cloud, Apple changed the env-var name.)"
 fi
 
-# 5. (Optional) align CFBundleShortVersionString with the registry
-#    build #. Comment-toggleable so the App Store Connect "Version"
-#    column doesn't proliferate on every merge to main. Off by
-#    default — toggle SITEPHOTO_SYNC_SHORT_VERSION=1 in the Xcode
-#    Cloud workflow env to enable.
-if [ "${SITEPHOTO_SYNC_SHORT_VERSION:-0}" = "1" ]; then
-  BUILDS_FILE="${REPO_ROOT}/docs/builds.md"
-  if [ -f "${BUILDS_FILE}" ]; then
-    SHORT_VERSION=$(grep -oE '^## Build [0-9]+(\.[0-9]+)*' "${BUILDS_FILE}" \
-                    | head -1 \
-                    | sed -E 's/^## Build //')
-    if [ -n "${SHORT_VERSION}" ]; then
-      echo "==> Setting CFBundleShortVersionString = ${SHORT_VERSION}"
-      /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${SHORT_VERSION}" "${INFO_PLIST}"
-    fi
-  fi
-fi
-
 echo "==> ci_post_clone: done"

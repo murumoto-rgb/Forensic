@@ -8,8 +8,7 @@ name: CI
 # iOS is intentionally NOT in this workflow — macOS runners on GHA
 # are ~10× the cost of Linux runners and Xcode Cloud (free 25 hrs/mo
 # with the Apple Developer Program) covers iOS archive + TestFlight
-# delivery. See docs/builds.md notes around Build #4.4.x for the
-# Xcode Cloud integration.
+# delivery.
 
 on:
   pull_request:
