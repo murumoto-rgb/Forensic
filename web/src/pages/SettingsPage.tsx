@@ -305,8 +305,6 @@ function DiagnosticsSection() {
   return (
     <Card title="Diagnostics">
       <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1 font-mono text-xs text-neutral-300">
-        <dt className="text-neutral-500">Build #</dt>
-        <dd>{buildInfo.number || "(dev)"}</dd>
         <dt className="text-neutral-500">Branch</dt>
         <dd>{buildInfo.branch}</dd>
         <dt className="text-neutral-500">SHA</dt>

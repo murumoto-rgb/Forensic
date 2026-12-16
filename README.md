@@ -25,8 +25,8 @@ Backing services: **Supabase** (Postgres + Auth), **Cloudflare R2**
 the canonical manifest schema; iOS structs mirror it; a CI contract
 test (`packages/shared/tests/ios-parity.test.ts`) fails any PR that
 changes one side without the other. [`docs/parity-matrix.md`](docs/parity-matrix.md)
-is the living feature-by-feature ledger. See `docs/PARITY_AGENT_GUIDE.md` for the full
-tandem-PR rules.
+is the living feature-by-feature ledger. Agent and PR rules live in
+[`AGENTS.md`](AGENTS.md).
 
 ## Quick start
 
@@ -41,13 +41,6 @@ cd web && pnpm dev            # web app against the live server
 cd server && pnpm dev         # API locally (needs .env)
 scripts/sync-ios.sh main      # pull + regen + open the Xcode project
 ```
-
-## Build numbering
-
-Every PR gets a build doc in [`docs/builds/`](docs/builds/) named
-`MAJOR.BRANCH.PUSH.md`; the version-sorted max is the build number
-shown in the iOS About screen and the web footer. Conventions in
-[`docs/builds.md`](docs/builds.md).
 
 ## Deployment
 

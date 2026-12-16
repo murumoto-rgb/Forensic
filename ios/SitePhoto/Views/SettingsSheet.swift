@@ -376,18 +376,8 @@ struct SettingsSheet: View {
 
                 // Build version — useful for confirming the on-device
                 // app matches the most recently pushed code. Regenerated
-                // on every `ios/scripts/regen-project.sh` run. Build #
-                // is the sequential number tracked in `docs/builds.md`;
-                // when blank, the current worktree is older than the
-                // build-tracking system.
+                // on every `ios/scripts/regen-project.sh` run.
                 Section {
-                    if !BuildInfo.buildNumber.isEmpty {
-                        LabeledContent("Build #") {
-                            Text(BuildInfo.buildNumber)
-                                .font(.body.monospaced())
-                                .textSelection(.enabled)
-                        }
-                    }
                     HStack {
                         Label("Commit", systemImage: "hammer")
                         Spacer()
